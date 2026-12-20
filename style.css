@@ -1,0 +1,103 @@
+/* ==========================================================================
+   «الألغاز» — سرّ | SIRR
+   دفتر ألغاز: خمس بطاقات مقفولة، كل وحدة بتفتح اللي بعدها، وكل حل بيكتب سطر.
+   ========================================================================== */
+
+:root{
+  --desk:#1d1a17;
+  --paper:#f7f0e2;
+  --paper-2:#efe6d4;
+  --ink:#2a2119;
+  --ink-soft:#6d5f4e;
+  --wine:#7b2f3a;
+  --olive:#5b6b3a;
+  --muted:#9a8f7e;
+  --serif:'El Messiri',serif;
+  --body:'Tajawal',system-ui,sans-serif;
+}
+
+body{
+  background:
+    radial-gradient(70% 50% at 50% 0%, #2a251f 0%, transparent 70%),
+    linear-gradient(#1d1a17, #14110f);
+  color:var(--paper);
+  font-family:var(--body);
+  line-height:1.8;
+  min-height:100vh;
+}
+
+.scene{max-width:420px;margin:0 auto;padding:36px 18px 100px}
+
+.kicker{margin:0 0 10px;font:500 10.5px/1.6 var(--body);letter-spacing:.2em;color:#c9a06a;text-align:center}
+h1{margin:0 0 10px;font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.45;text-align:center}
+.lead{margin:0 auto 24px;max-width:310px;font-size:13px;color:#a99e8d;text-align:center}
+
+/* -------------------------------- البطاقات ------------------------------- */
+.cards{display:grid;gap:12px}
+
+.card{
+  background:var(--paper);color:var(--ink);border-radius:3px;padding:16px 16px 16px;
+  box-shadow:0 12px 24px rgba(0,0,0,.35);
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;inset:5px;border:1px solid rgba(123,47,58,.16);pointer-events:none;border-radius:2px;
+}
+.card__n{
+  position:absolute;top:12px;left:12px;width:19px;height:19px;border-radius:50%;
+  display:grid;place-items:center;font:600 10px/1 var(--body);
+  background:rgba(123,47,58,.12);color:var(--wine);
+}
+.card__q{margin:0 0 12px;font-size:13.5px;line-height:1.95;padding-left:22px}
+.row{display:flex;gap:8px}
+.row input{
+  flex:1;min-width:0;padding:10px 12px;border:1px solid #d8cbb5;border-radius:3px;background:#fffdf8;
+  font:500 14px/1.4 var(--body);color:var(--ink);
+}
+.row input:focus{outline:2px solid rgba(123,47,58,.45);outline-offset:1px}
+.row button{
+  padding:10px 16px;border-radius:3px;background:var(--wine);color:#fff3ee;
+  font:600 12px/1 var(--body);letter-spacing:.04em;
+}
+.row button:active{transform:translateY(1px)}
+
+.card.is-locked{opacity:.5}
+.card.is-locked .row{display:none}
+.card.is-locked::after{
+  content:"مقفولة لحد ما تحل اللي قبلها";position:absolute;inset:auto 0 12px;text-align:center;
+  font:500 10px/1 var(--body);color:#a08e73;
+}
+.card.is-open .row{display:none}
+.card.is-open .card__q{color:var(--ink-soft);font-size:12.5px}
+.answer{
+  margin:0;padding-top:2px;border-top:1px dashed rgba(123,47,58,.3);
+  font:600 13.5px/1.8 var(--body);color:var(--olive);
+}
+.card.is-open .answer{display:block}
+.answer{display:none}
+
+.card.is-bad{animation:knock .4s}
+@keyframes knock{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  75%{transform:translateX(5px)}
+}
+.hintline{
+  margin:6px 0 0;font:500 10.5px/1.5 var(--body);color:#a0485a;min-height:16px;
+}
+
+/* --------------------------------- الجواب -------------------------------- */
+.inside{margin-top:26px;animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.letter{
+  background:var(--paper);color:var(--ink);padding:24px 20px;border-radius:3px;
+  box-shadow:0 18px 34px rgba(0,0,0,.45);
+}
+.letter p{margin:0 0 13px;font:400 14.5px/2 var(--body)}
+.letter p:first-child{font-family:var(--serif);font-size:17px;font-weight:600}
+.letter p:last-child{margin-bottom:0}
+.shot{margin:18px 0 0;padding:8px 8px 0;background:#fffdf8;transform:rotate(-.6deg)}
+.shot img{width:100%}
+.shot figcaption{margin:0;padding:8px 2px 10px;font:400 10.5px/1.6 var(--body);color:var(--ink-soft);text-align:center}
+.sign{margin:22px 0 0;font-family:var(--serif);font-size:19px;text-align:left;padding-left:4px}
+.sign span{display:block;font:400 10px/1.6 var(--body);color:var(--muted);letter-spacing:.1em;margin-top:2px}
